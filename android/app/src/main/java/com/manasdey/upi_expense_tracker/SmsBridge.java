@@ -131,8 +131,8 @@ public class SmsBridge implements FlutterPlugin, MethodChannel.MethodCallHandler
                 result.success(installTime);
                 break;
             case "fullRescan":
-                long since = call.argument("since") == null ? 0L : ((Number) call.argument("since")).longValue();
-                result.success(fullRescan(since));
+                                long rescanSince = call.argument("since") == null ? 0L : ((Number) call.argument("since")).longValue();
+                result.success(fullRescan(rescanSince));
                 break;
             case "shareText":
                 if (activity == null) {
