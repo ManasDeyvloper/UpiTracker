@@ -199,7 +199,6 @@ class Store {
     }
 
     _transactions = [];
-    _memory = {};
     _settings = _settings.copyWith(
       lastSyncTs: 0,
       minSmsDate: minSmsDate,

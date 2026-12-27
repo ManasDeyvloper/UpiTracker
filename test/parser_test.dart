@@ -112,7 +112,7 @@ void main() {
     expect(p.counterparty, 'TESTPAYEE');
     expect(p.upiRef, '222222222222');
     expect(p.bankCode, 'HDFC');
-    expect(p.ts, DateTime(2026, 12, 23));
+    expect(p.ts, DateTime(2026, 12, 23, 10, 19));
   });
 
   test('parses personalised SBI debited by / Refno template', () {
@@ -124,7 +124,7 @@ void main() {
     expect(p.counterparty, 'TESTPAYEE');
     expect(p.upiRef, '333333333333');
     expect(p.bankCode, 'SBI');
-    expect(p.ts, DateTime(2026, 12, 12));
+    expect(p.ts, DateTime(2026, 12, 12, 19, 30));
   });
 
   test('ignores future dates embedded in SMS and uses actual receive time', () {

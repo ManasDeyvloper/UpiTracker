@@ -1,0 +1,68 @@
+diff --git a/lib/dedup.dart b/lib/dedup.dart
+index e6c1e1d..fa0308d 100644
+--- a/lib/dedup.dart
++++ b/lib/dedup.dart
+@@ -23,7 +23,6 @@ class TransactionMerger {
+       if (idx >= 0) _items[idx] = merged;
+       return merged;
+     }
+-    final now = DateTime.now();
+     final txn = Transaction(
+       id: 'txn_${DateTime.now().microsecondsSinceEpoch}_${_items.length}',
+       dedupKey: parsed.dedupKey,
+@@ -44,7 +43,7 @@ class TransactionMerger {
+       categorySource: 'none',
+       parseConf: parsed.confidence,
+       sourceCount: 1,
+-      createdAt: now,
++      createdAt: DateTime.fromMillisecondsSinceEpoch(parsed.smsDate),
+     );
+     _items.add(txn);
+     return txn;
+diff --git a/lib/main.dart b/lib/main.dart
+index 0721d20..dec98b0 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -10,7 +10,7 @@ import 'ui/widgets.dart';
+ import 'view_options.dart';
+ 
+ /// Bump to force a one-time automatic rebuild of the transaction list from SMS.
+-const int kRebuildVersion = 2;
++const int kRebuildVersion = 3;
+ 
+ void main() {
+   WidgetsFlutterBinding.ensureInitialized();
+diff --git a/lib/store.dart b/lib/store.dart
+index 9fcd743..53d81d0 100644
+--- a/lib/store.dart
++++ b/lib/store.dart
+@@ -199,7 +199,6 @@ class Store {
+     }
+ 
+     _transactions = [];
+-    _memory = {};
+     _settings = _settings.copyWith(
+       lastSyncTs: 0,
+       minSmsDate: minSmsDate,
+diff --git a/test/parser_test.dart b/test/parser_test.dart
+index 1c19a80..4a59f17 100644
+--- a/test/parser_test.dart
++++ b/test/parser_test.dart
+@@ -112,7 +112,7 @@ void main() {
+     expect(p.counterparty, 'TESTPAYEE');
+     expect(p.upiRef, '222222222222');
+     expect(p.bankCode, 'HDFC');
+-    expect(p.ts, DateTime(2026, 12, 23));
++    expect(p.ts, DateTime(2026, 12, 23, 10, 19));
+   });
+ 
+   test('parses personalised SBI debited by / Refno template', () {
+@@ -124,7 +124,7 @@ void main() {
+     expect(p.counterparty, 'TESTPAYEE');
+     expect(p.upiRef, '333333333333');
+     expect(p.bankCode, 'SBI');
+-    expect(p.ts, DateTime(2026, 12, 12));
++    expect(p.ts, DateTime(2026, 12, 12, 19, 30));
+   });
+ 
+   test('ignores future dates embedded in SMS and uses actual receive time', () {

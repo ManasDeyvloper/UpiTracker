@@ -23,7 +23,6 @@ class TransactionMerger {
       if (idx >= 0) _items[idx] = merged;
       return merged;
     }
-    final now = DateTime.now();
     final txn = Transaction(
       id: 'txn_${DateTime.now().microsecondsSinceEpoch}_${_items.length}',
       dedupKey: parsed.dedupKey,
@@ -44,7 +43,7 @@ class TransactionMerger {
       categorySource: 'none',
       parseConf: parsed.confidence,
       sourceCount: 1,
-      createdAt: now,
+      createdAt: DateTime.fromMillisecondsSinceEpoch(parsed.smsDate),
     );
     _items.add(txn);
     return txn;

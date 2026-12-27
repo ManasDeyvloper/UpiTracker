@@ -10,7 +10,7 @@ import 'ui/widgets.dart';
 import 'view_options.dart';
 
 /// Bump to force a one-time automatic rebuild of the transaction list from SMS.
-const int kRebuildVersion = 2;
+const int kRebuildVersion = 3;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
